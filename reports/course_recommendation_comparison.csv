@@ -1,0 +1,7 @@
+Cohort,Model,Hit Rate@5,NDCG@5,Precision@5,Recall@5,Hits,Coverage@5 (%),CF Share (%),Fallback (%),Random HR@5,Evaluated Learners
+All Course Interactions (subject),Popularity Baseline,0.5909,0.3307,0.1182,0.5909,65/110,70.0,0.0,0.0,0.5664,110
+All Course Interactions (subject),User-Based CF (Cosine),0.5545,0.3303,0.1109,0.5545,61/110,100.0,63.27,36.73,0.5664,110
+All Course Interactions (subject),Item-Based CF (Cosine),0.5455,0.3316,0.1091,0.5455,60/110,100.0,63.27,36.73,0.5664,110
+Completed Courses Only (completed==1),Popularity Baseline,0.6727,0.41,0.1345,0.6727,37/55,70.0,0.0,0.0,0.5601,55
+Completed Courses Only (completed==1),User-Based CF (Cosine),0.6182,0.3883,0.1236,0.6182,34/55,90.0,13.09,86.91,0.5601,55
+Completed Courses Only (completed==1),Item-Based CF (Cosine),0.6182,0.3883,0.1236,0.6182,34/55,90.0,13.09,86.91,0.5601,55

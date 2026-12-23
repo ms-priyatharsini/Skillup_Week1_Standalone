@@ -29,10 +29,17 @@ SkillUp_Week1_Standalone/
 │   ├── best_risk_model.joblib
 │   ├── risk_model_4feat.joblib
 │   └── risk_model_metadata.json
-├── visualizations/                      # 11 generated PNG charts
+├── visualizations/                      # 13 generated PNG charts
 ├── reports/
 │   ├── project_report.md                # Full formal project report
 │   ├── pipeline_summary.json
+│   ├── interaction_matrix_analysis.json
+│   ├── course_popularity_and_completion.csv
+│   ├── learner_course_matrix_sample.csv
+│   ├── hit_rate_at_5_results.csv
+│   ├── ndcg_at_5_results.csv
+│   ├── course_recommendation_comparison.csv
+│   ├── course_recommendation_evaluation.json
 │   ├── recommendation_comparison.csv
 │   ├── recommendation_evaluation.json
 │   ├── eval_popularity_per_user.csv
@@ -54,18 +61,27 @@ SkillUp_Week1_Standalone/
 
 ## Verified Key Results
 
-### 1. Recommendation System (Leak-Free Chronological Per-User Split, `n = 117` users)
+### 1. Next-Course Recommendation System (Real `subject` Field = 10 Courses)
 
-- **Catalog Definition:** `content_item = subject | content_type` (10 subjects × 6 types = **60 unique items**)
-- **Interaction Matrix:** `459 users × 60 items` (`599` non-zero interactions, **97.82% sparsity**)
-- **Train / Test Overlap:** **0** `(student_id, content_item)` pairs
+No literal `course_id` column exists in the official CSVs; **no synthetic IDs were invented**. Both course-level (`subject`, 10 courses) and finer content-unit (`subject | content_type`, 60 units) evaluations exclude completed/seen courses strictly on training data with zero leakage.
 
-| Model | Hit Rate@5 | Precision@5 | Recall@5 | NDCG@5 | Hits | Coverage@5 | Fallback Share |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Popularity-Based Baseline** | **0.0769** | 0.0154 | 0.0769 | **0.0488** | 9/117 | 10.00% | 0.00% |
-| **User-User Collaborative Filtering** | **0.0855** | **0.0171** | **0.0855** | 0.0456 | 10/117 | **51.67%** | 80.51% |
+- **Learner–Course Matrix (All Interactions):** `459 learners × 10 courses` (`588 / 4,590` observed, **87.19% sparsity**, `110` eval-eligible learners with ≥2 courses).
+- **Learner–Course Matrix (Completed Only):** `346 learners × 10 courses` (`405 / 3,460` observed, **88.29% sparsity**, `55` eval-eligible learners with ≥2 completed courses).
+- **Content-Unit Matrix (60 items):** `459 users × 60 items` (`599 / 27,540` observed, **97.82% sparsity**, `117` eval-eligible users).
 
-- **5-Seed Random Holdout Robustness:** Popularity `0.0804 ± 0.0293` | User-User CF `0.0786 ± 0.0273` | Theoretical random `HR@5 ≈ 0.0850`.
+| Granularity / Cohort | Model | Hit Rate@5 | NDCG@5 | Hits | Coverage@5 | CF Share | Random HR@5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| All Courses (`subject`, n=110) | **Popularity Baseline** | **0.5909** | 0.3307 | 65/110 | 70.0% | 0.00% | 0.5664 |
+| All Courses (`subject`, n=110) | User-Based CF (Cosine) | 0.5545 | 0.3303 | 61/110 | **100.0%** | 63.27% | 0.5664 |
+| All Courses (`subject`, n=110) | Item-Based CF (Cosine) | 0.5455 | **0.3316** | 60/110 | **100.0%** | 63.27% | 0.5664 |
+| Completed Only (`n=55`) | **Popularity Baseline** | **0.6727** | **0.4100** | 37/55 | 70.0% | 0.00% | 0.5601 |
+| Completed Only (`n=55`) | User-Based CF (Cosine) | 0.6182 | 0.3883 | 34/55 | **90.0%** | 13.09% | 0.5601 |
+| Completed Only (`n=55`) | Item-Based CF (Cosine) | 0.6182 | 0.3883 | 34/55 | **90.0%** | 13.09% | 0.5601 |
+| Content Unit (`60 items`, n=117) | Popularity Baseline | 0.0769 | **0.0488** | 9/117 | 10.0% | 0.00% | 0.0850 |
+| Content Unit (`60 items`, n=117) | User-Based CF (Cosine) | **0.0855** | 0.0456 | 10/117 | **51.67%** | 19.49% | 0.0850 |
+
+- **5-Seed Random Holdout (Content-Unit, 60 items):** Popularity `0.0804 ± 0.0293` | User-Based CF `0.0786 ± 0.0273` | Theoretical random `HR@5 ≈ 0.0850`.
+- **Neighbor-cap fix:** Setting `top_n_neighbors=None` for the 10-course catalog prevented identical single-course neighbors (`sim = 1.0`) from masking multi-course neighbors, raising true User-Based CF share from `0.18%` to `63.27%` (matching Item-Based CF).
 
 ### 2. Student At-Risk Prediction (Stratified 80/20 Split, `n_test = 200`, 5-fold CV)
 

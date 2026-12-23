@@ -1,0 +1,9 @@
+Granularity / Cohort,Model,Evaluated Users,Hits,Hit Rate@5,Random Baseline HR@5,Delta vs Random
+All Course Interactions (subject),Popularity Baseline,110,65/110,0.5909,0.5664,0.0245
+All Course Interactions (subject),User-Based CF (Cosine),110,61/110,0.5545,0.5664,-0.0119
+All Course Interactions (subject),Item-Based CF (Cosine),110,60/110,0.5455,0.5664,-0.0209
+Completed Courses Only (completed==1),Popularity Baseline,55,37/55,0.6727,0.5601,0.1126
+Completed Courses Only (completed==1),User-Based CF (Cosine),55,34/55,0.6182,0.5601,0.0581
+Completed Courses Only (completed==1),Item-Based CF (Cosine),55,34/55,0.6182,0.5601,0.0581
+"Content Unit (subject | content_type, 60 items)",Popularity Baseline,117,9/117,0.0769,0.085,-0.0081
+"Content Unit (subject | content_type, 60 items)",User-Based CF (Cosine),117,10/117,0.0855,0.085,0.0005

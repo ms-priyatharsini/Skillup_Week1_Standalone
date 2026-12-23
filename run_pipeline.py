@@ -33,7 +33,7 @@ from src.data_preprocessing import (
     load_json_tests,
     load_student_performance,
 )
-from src.evaluation import run_recommendation_evaluation
+from src.evaluation import run_course_level_evaluation, run_recommendation_evaluation
 from src.risk_prediction import evaluate_json_tests, train_and_evaluate_risk_models
 
 
@@ -76,6 +76,16 @@ def main() -> None:
           f"CF = {rec_results['robustness_5seed']['cf_hr_mean']:.4f} ± {rec_results['robustness_5seed']['cf_hr_std']:.4f} | "
           f"Random ≈ {rec_results['robustness_5seed']['expected_random_hit_rate@5']:.4f}")
 
+    print("\n=== 4b. Running Course-Level Next-Course Evaluation (subject = 10 real courses) ===")
+    course_results = run_course_level_evaluation(ce_clean, k=5, test_strategy="latest", random_state=42, save_outputs=True)
+    ca = course_results["matrix_analysis"]["course_all_interactions"]
+    cc = course_results["matrix_analysis"]["course_completed_only"]
+    print(f"Course Matrix (All)      : {ca['n_learners']} learners x {ca['n_courses']} courses | "
+          f"Observed: {ca['observed_interactions']}/{ca['possible_interactions']} | Sparsity: {ca['sparsity_pct']}%")
+    print(f"Course Matrix (Completed): {cc['n_learners']} learners x {cc['n_courses']} courses | "
+          f"Observed: {cc['observed_interactions']}/{cc['possible_interactions']} | Sparsity: {cc['sparsity_pct']}%")
+    print(course_results["comparison_df"].to_string(index=False))
+
     print("\n=== 5. Training Student At-Risk Prediction Models ===")
     risk_results = train_and_evaluate_risk_models(sp_clean, test_size=0.2, random_state=42, save_outputs=True)
     print(risk_results["comparison_df"].to_string(index=False))
@@ -108,6 +118,12 @@ def main() -> None:
             "cf_metrics": rec_results["cf_metrics"],
             "robustness_5seed": rec_results["robustness_5seed"],
             "limitations": rec_results["limitations"],
+        },
+        "course_level_recommendation": {
+            "matrix_analysis": course_results["matrix_analysis"],
+            "all_interactions_cohort": course_results["all_interactions_cohort"],
+            "completed_only_cohort": course_results["completed_only_cohort"],
+            "limitations": course_results["limitations"],
         },
         "risk_prediction": risk_results["metadata"],
         "json_tests_evaluation": {

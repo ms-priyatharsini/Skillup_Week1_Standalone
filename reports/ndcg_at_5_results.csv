@@ -1,0 +1,9 @@
+Granularity / Cohort,Model,Evaluated Users,NDCG@5,Precision@5,Recall@5,Coverage@5 (%)
+All Course Interactions (subject),Popularity Baseline,110,0.3307,0.1182,0.5909,70.0
+All Course Interactions (subject),User-Based CF (Cosine),110,0.3303,0.1109,0.5545,100.0
+All Course Interactions (subject),Item-Based CF (Cosine),110,0.3316,0.1091,0.5455,100.0
+Completed Courses Only (completed==1),Popularity Baseline,55,0.41,0.1345,0.6727,70.0
+Completed Courses Only (completed==1),User-Based CF (Cosine),55,0.3883,0.1236,0.6182,90.0
+Completed Courses Only (completed==1),Item-Based CF (Cosine),55,0.3883,0.1236,0.6182,90.0
+"Content Unit (subject | content_type, 60 items)",Popularity Baseline,117,0.0488,0.0154,0.0769,10.0
+"Content Unit (subject | content_type, 60 items)",User-Based CF (Cosine),117,0.0456,0.0171,0.0855,51.67

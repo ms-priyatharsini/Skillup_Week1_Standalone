@@ -83,14 +83,29 @@ print("Content Engagement Report :", ce_report)
 - **Constructed item ID:** `aiml_content_engagement.csv` lacks an explicit `content_id` column, so canonical items are constructed as `subject | content_type` (`10 × 6 = 60` catalog items).
 - **Repeated interaction:** `STU-00205` interacted twice with `Design Thinking | Reading` (`ENG-00167`, `ENG-00398`), which is safely aggregated by mean `engagement_score`.
 """),
-        md("## 3. User-Item Interaction Matrix & Sparsity"),
+        md("## 3. Learner–Course & Content-Unit Interaction Matrices"),
         code("""
+from src.evaluation import build_learner_course_matrix
+
+# Course-level matrix using real `subject` field (10 courses, ZERO invented IDs)
+course_mat, course_stats = build_learner_course_matrix(ce_clean, completed_only=False)
+comp_mat, comp_stats = build_learner_course_matrix(ce_clean, completed_only=True)
+print("=== Real Learner-Course Matrix (All Interactions) ===")
+for k, v in course_stats.items():
+    if not isinstance(v, dict):
+        print(f"  {k}: {v}")
+print("\n=== Completed Courses Only Matrix (completed == 1) ===")
+for k, v in comp_stats.items():
+    if not isinstance(v, dict):
+        print(f"  {k}: {v}")
+display(course_mat.head(10).round(2))
+
+# Finer content-unit matrix (subject | content_type = 60 items)
 ce_agg = aggregate_interactions(ce_clean)
 ui_matrix, sparsity_stats = build_interaction_matrix(ce_agg)
-print("Interaction Matrix Sparsity Stats:")
+print("\n=== Content-Unit Matrix (60 subject | content_type units) ===")
 for k, v in sparsity_stats.items():
     print(f"  {k}: {v}")
-display(ui_matrix.iloc[:10, :6].round(2))
 """),
         md("## 4. Generate & Save All EDA Visualizations"),
         code("""
@@ -111,13 +126,16 @@ display(ce_clean.groupby("content_type")[["time_spent_mins", "completed", "liked
 def build_nb2() -> Path:
     cells = [
         md("""
-# 02 – Recommendation System (Popularity Baseline & User-User CF)
+# 02 – Next-Course Recommendation System (Popularity, User-CF & Item-CF)
 **Project:** SkillUp Learning Platform – EDA + Baseline Model (Week 1 Standalone)
 
-Implements and evaluates:
-1. **Popularity-Based Baseline** (ranked strictly on training data)
-2. **User-User Collaborative Filtering** (cosine similarity + popularity fallback)
-3. **Leak-Free Per-User Evaluation** fixing the previous `Hit Rate@5 = 0.0` issue.
+Implements and evaluates on **real dataset interactions only** (no invented course IDs or fabricated ratings):
+1. **Course-Level Next-Course Recommendation (`subject`, 10 real courses):**
+   - Popularity-Based Baseline (strictly excluding completed courses)
+   - User-Based Collaborative Filtering (cosine similarity + popularity fallback)
+   - Item-Based Collaborative Filtering (item-item cosine similarity + popularity fallback)
+   - Offline chronological holdout evaluation (`Hit Rate@5` and `NDCG@5`) across **All Course Interactions (`n=110`)** and **Completed Courses Only (`n=55`)**.
+2. **Content-Unit Level (`subject | content_type`, 60 composite units):** Preserved for granular comparison (`n=117`).
 """),
         code("""
 import sys
@@ -129,46 +147,64 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.data_preprocessing import load_content_engagement, clean_content_engagement
-from src.evaluation import per_user_train_test_split, run_recommendation_evaluation
-from src.recommendation import PopularityRecommender, UserUserCFRecommender
+from src.evaluation import (
+    per_user_course_split,
+    run_course_level_evaluation,
+    per_user_train_test_split,
+    run_recommendation_evaluation,
+)
+from src.recommendation import ItemItemCFRecommender, PopularityRecommender, UserUserCFRecommender
 """),
-        md("## 1. Load Cleaned Engagement Data & Run Per-User Split"),
+        md("## 1. Load Cleaned Engagement Data & Run Course-Level Per-Learner Split"),
         code("""
 ce_clean, ce_report = clean_content_engagement(load_content_engagement())
-train_df, test_df, split_info = per_user_train_test_split(
-    ce_clean, min_interactions=2, test_strategy="latest", random_state=42
+tr_c, te_c, split_c = per_user_course_split(
+    ce_clean, completed_only=False, min_courses=2, test_strategy="latest", random_state=42
 )
-print("Split Info:", split_info)
+print("Course-Level Split Info:", split_c)
 """),
-        md("## 2. Popularity-Based Baseline (Training Data Only)"),
+        md("## 2. Next-Course Popularity Baseline (Excludes Completed Courses)"),
         code("""
-pop_model = PopularityRecommender(score_mode="count").fit(train_df)
-sample_user = test_df["student_id"].iloc[0]
-print(f"Sample user: {sample_user}")
-print("Seen in train:", sorted(train_df.loc[train_df["student_id"] == sample_user, "content_item"].tolist()))
-display(pd.DataFrame(pop_model.recommend(sample_user, k=5, exclude_seen=True)))
+pop_course = PopularityRecommender(score_mode="count", item_col="subject").fit(tr_c)
+comp_learners = sorted(tr_c.loc[tr_c["completed"] == 1, "student_id"].unique().tolist())
+sample_learner = comp_learners[0]
+print("Sample learner:", sample_learner)
+print("Completed in train:", sorted(tr_c.loc[(tr_c["student_id"] == sample_learner) & (tr_c["completed"] == 1), "subject"].tolist()))
+display(pd.DataFrame(pop_course.recommend(sample_learner, k=5, exclude_seen=False, exclude_completed=True)))
 """),
-        md("## 3. User-User Collaborative Filtering (Cosine Similarity + Fallback)"),
+        md("## 3. Collaborative Filtering: User-Based CF & Item-Based CF"),
         code("""
-cf_model = UserUserCFRecommender(min_interactions=1, top_n_neighbors=20, score_mode="weighted_sum").fit(train_df)
-print("Personalized Top-5 Recommendations:")
-display(pd.DataFrame(cf_model.recommend(sample_user, k=5, exclude_seen=True)))
-print("Top Similar Users:")
-display(pd.DataFrame(cf_model.get_similar_users(sample_user, top_n=5)))
+ucf_course = UserUserCFRecommender(item_col="subject").fit(tr_c)
+icf_course = ItemItemCFRecommender(item_col="subject").fit(tr_c)
 
-print("Cold-Start Fallback Verification:")
-display(pd.DataFrame(cf_model.recommend("STU-COLD-99999", k=5, exclude_seen=True)))
+print("User-Based CF Top-5 Next Courses:")
+display(pd.DataFrame(ucf_course.recommend(sample_learner, k=5, exclude_seen=True, exclude_completed=True)))
+
+print("Item-Based CF Top-5 Next Courses:")
+display(pd.DataFrame(icf_course.recommend(sample_learner, k=5, exclude_seen=True, exclude_completed=True)))
+
+print("Most Similar Courses to 'Data Science':")
+display(pd.DataFrame(icf_course.get_similar_items("Data Science", top_n=5)))
 """),
-        md("## 4. Full Leak-Free Evaluation & 5-Seed Robustness Check"),
+        md("## 4. Full Offline Evaluation: Hit Rate@5 & NDCG@5 (Course-Level)"),
         code("""
-results = run_recommendation_evaluation(ce_clean, k=5, test_strategy="latest", random_state=42, save_outputs=True)
-print("=== Model Comparison (Chronological Holdout) ===")
-display(results["comparison_df"])
-print("=== 5-Seed Random Holdout Robustness ===")
-print(results["robustness_5seed"])
-print("=== Evaluation Limitations ===")
-for lim in results["limitations"]:
+course_res = run_course_level_evaluation(ce_clean, k=5, test_strategy="latest", random_state=42, save_outputs=True)
+print("=== Course-Level Model Comparison ===")
+display(course_res["comparison_df"])
+print("=== Hit Rate@5 Results ===")
+display(course_res["hit_rate_df"])
+print("=== NDCG@5 Results ===")
+display(course_res["ndcg_df"])
+print("=== CF Feasibility & Limitations ===")
+print(course_res["matrix_analysis"]["cf_feasibility"])
+for lim in course_res["limitations"]:
     print(" -", lim)
+"""),
+        md("## 5. Granular Content-Unit Evaluation (60 `subject | content_type` Items)"),
+        code("""
+unit_res = run_recommendation_evaluation(ce_clean, k=5, test_strategy="latest", random_state=42, save_outputs=True)
+display(unit_res["comparison_df"])
+print("5-seed random holdout:", unit_res["robustness_5seed"])
 """),
     ]
     return save_nb(cells, "02_recommendation_system.ipynb")

@@ -155,7 +155,31 @@ Common pipeline defects that guarantee `Hit Rate@5 = 0.0` on this dataset includ
 
 ## 12. Model Comparison (Recommendation System)
 
-### Primary Chronological Holdout (`n = 117` evaluated users)
+### 12.1 Next-Course Evaluation (`subject`, 10 Real Courses — Zero Invented IDs)
+
+No literal `course_id` column exists in the official CSVs; `subject` (10 courses) is used as the real course-level identifier, with `completed == 1` used to exclude already-completed courses.
+
+- **Learner–Course Interaction Matrix (All Interactions):** `459 learners × 10 courses = 4,590 possible`, **`588` observed**, **`87.19%` sparsity** (`12.81%` density). `459/459` learners share ≥1 course with another learner; `106/459` (23.1%) share ≥2 courses.
+- **Learner–Course Interaction Matrix (Completed Only):** `346 learners × 10 courses = 3,460 possible`, **`405` observed**, **`88.29%` sparsity** (`11.71%` density).
+- **Neighbor-cap fix:** During validation, `top_n_neighbors=20` on the 10-course matrix caused identical single-course neighbors (`cosine_similarity = 1.0`) to crowd out multi-course neighbors (leaving `0.18%` CF share). Setting `top_n_neighbors=None` raised true User-Based CF share to **`63.27%`** (matching Item-Based CF exactly).
+
+| Cohort | Model | Hit Rate@5 | NDCG@5 | Precision@5 | Recall@5 | Hits | Coverage@5 | CF Share | Fallback | Random HR@5 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| All Courses (`n=110`) | **Popularity Baseline** | **0.5909** | 0.3307 | **0.1182** | **0.5909** | 65/110 | 70.0% | 0.00% | 0.00% | 0.5664 |
+| All Courses (`n=110`) | User-Based CF (Cosine) | 0.5545 | 0.3303 | 0.1109 | 0.5545 | 61/110 | **100.0%** | 63.27% | 36.73% | 0.5664 |
+| All Courses (`n=110`) | Item-Based CF (Cosine) | 0.5455 | **0.3316** | 0.1091 | 0.5455 | 60/110 | **100.0%** | 63.27% | 36.73% | 0.5664 |
+| Completed Only (`n=55`) | **Popularity Baseline** | **0.6727** | **0.4100** | **0.1345** | **0.6727** | 37/55 | 70.0% | 0.00% | 0.00% | 0.5601 |
+| Completed Only (`n=55`) | User-Based CF (Cosine) | 0.6182 | 0.3883 | 0.1236 | 0.6182 | 34/55 | **90.0%** | 13.09% | 86.91% | 0.5601 |
+| Completed Only (`n=55`) | Item-Based CF (Cosine) | 0.6182 | 0.3883 | 0.1236 | 0.6182 | 34/55 | **90.0%** | 13.09% | 86.91% | 0.5601 |
+
+> **Important interpretation:** Because recommending 5 out of ~8.9 unseen courses yields a theoretical random `Hit Rate@5 ≈ 0.56`, raw scores around `0.55–0.67` must always be read relative to that random expectation. **Popularity Baseline** beats both CF models on HR@5 (`+0.0245` above random on all courses; `+0.1126` on completed-only), while **User-Based CF** and **Item-Based CF** deliver superior catalog coverage (`100%` / `90%` vs `70%`).
+
+Dedicated output artifacts saved in `reports/`:
+- `interaction_matrix_analysis.json`, `learner_course_matrix_sample.csv`, `course_popularity_and_completion.csv`
+- `hit_rate_at_5_results.csv`, `ndcg_at_5_results.csv`, `course_recommendation_comparison.csv`, `course_recommendation_evaluation.json`
+- New charts: `visualizations/12_course_level_matrix_and_completion.png`, `visualizations/13_course_recommender_comparison.png`
+
+### 12.2 Content-Unit Evaluation (`subject | content_type`, 60 Items, `n = 117` users)
 
 | Model | Hit Rate@5 | Precision@5 | Recall@5 | NDCG@5 | Hits | Catalog Coverage@5 | Fallback Share | Evaluated Users |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -224,7 +248,8 @@ Every prediction was produced genuinely by the trained scikit-learn model(s) —
 
 ### 14.3 Verification Summary
 - End-to-end pipeline (`run_pipeline.py`) executed cleanly with zero errors.
-- All 6 automated tests (`tests/test_project.py`) passed via `pytest`.
-- All 11 visualizations generated and verified in `visualizations/`.
-- All 3 Jupyter notebooks generated in `notebooks/`.
+- All **10** automated tests (`tests/test_project.py`) passed via `pytest` with **0 warnings** (`14.81s`).
+- All **13** visualizations generated and verified in `visualizations/`.
+- All **3** Jupyter notebooks generated in `notebooks/` (`01_data_exploration.ipynb`, `02_recommendation_system.ipynb`, `03_student_risk_prediction.ipynb`).
+- Existing student at-risk prediction model and 50 JSON test case evaluations remain intact and verified.
 - 10-section Streamlit dashboard (`app.py`) syntax-verified and ready to launch via `streamlit run app.py`.

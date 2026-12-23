@@ -1,0 +1,11 @@
+subject,total_events,unique_learners,completed_events,completion_rate_pct,avg_engagement_score,avg_time_spent_mins,like_rate_pct
+Data Science,69,68,50,72.46,0.5855,30.73,30.43
+Mathematics,69,67,45,65.22,0.5806,30.95,28.99
+Chemistry,66,66,44,66.67,0.5183,31.4,30.3
+English Grammar,63,63,41,65.08,0.5624,30.04,23.81
+Python Programming,61,61,40,65.57,0.5157,32.48,42.62
+Design Thinking,65,59,48,73.85,0.5197,32.55,33.85
+Web Development,57,56,43,75.44,0.5274,33.5,35.09
+Finance,51,51,38,74.51,0.5941,26.41,41.18
+Physics,51,50,32,62.75,0.4918,34.21,33.33
+Digital Marketing,48,47,30,62.5,0.539,31.05,35.42

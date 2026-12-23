@@ -18,8 +18,13 @@ from src.data_preprocessing import (
     load_json_tests,
     load_student_performance,
 )
-from src.evaluation import compute_ranking_metrics_for_user, per_user_train_test_split
-from src.recommendation import PopularityRecommender, UserUserCFRecommender
+from src.evaluation import (
+    build_learner_course_matrix,
+    compute_ranking_metrics_for_user,
+    per_user_course_split,
+    per_user_train_test_split,
+)
+from src.recommendation import ItemItemCFRecommender, PopularityRecommender, UserUserCFRecommender
 from src.risk_prediction import BEST_MODEL_PATH, evaluate_json_tests, load_risk_model, predict_student_risk
 
 
@@ -115,3 +120,86 @@ def test_saved_risk_model_and_json_tests() -> None:
     je = evaluate_json_tests(model_bundle=bundle, save_outputs=False)
     assert je["full_model_summary"]["n_tests"] == 50
     assert len(je["results_df"]) == 50
+
+
+def test_course_level_matrix_and_sparsity() -> None:
+    ce_clean, _ = clean_content_engagement(load_content_engagement())
+    mat_all, stats_all = build_learner_course_matrix(ce_clean, completed_only=False)
+    mat_comp, stats_comp = build_learner_course_matrix(ce_clean, completed_only=True)
+
+    assert mat_all.shape == (459, 10)
+    assert stats_all["possible_interactions"] == 4590
+    assert stats_all["observed_interactions"] == 588
+    assert stats_all["eligible_learners_ge2_courses"] == 110
+    assert 87.0 < stats_all["sparsity_pct"] < 87.5
+
+    assert mat_comp.shape == (346, 10)
+    assert stats_comp["observed_interactions"] == 405
+    assert stats_comp["eligible_learners_ge2_courses"] == 55
+
+
+def test_hit_rate_and_ndcg_at_5_exact_values() -> None:
+    import math
+
+    # Hit at rank 1
+    m1 = compute_ranking_metrics_for_user(["C1", "C2", "C3", "C4", "C5"], {"C1"}, k=5)
+    assert m1["hit_rate"] == 1.0
+    assert math.isclose(m1["ndcg"], 1.0, rel_tol=1e-9)
+
+    # Hit at rank 3 -> DCG = 1/log2(4) = 0.5, IDCG = 1.0
+    m3 = compute_ranking_metrics_for_user(["C1", "C2", "C3", "C4", "C5"], {"C3"}, k=5)
+    assert m3["hit_rate"] == 1.0
+    assert math.isclose(m3["ndcg"], 0.5, rel_tol=1e-9)
+
+    # Hit at rank 5 -> DCG = 1/log2(6)
+    m5 = compute_ranking_metrics_for_user(["C1", "C2", "C3", "C4", "C5"], {"C5"}, k=5)
+    assert m5["hit_rate"] == 1.0
+    assert math.isclose(m5["ndcg"], 1.0 / math.log2(6), rel_tol=1e-9)
+
+    # Outside Top-5 -> 0
+    m6 = compute_ranking_metrics_for_user(["C1", "C2", "C3", "C4", "C5", "C6"], {"C6"}, k=5)
+    assert m6["hit_rate"] == 0.0
+    assert m6["ndcg"] == 0.0
+
+
+def test_completed_courses_excluded_and_top5_all_models() -> None:
+    ce_clean, _ = clean_content_engagement(load_content_engagement())
+    tr, te, info = per_user_course_split(ce_clean, completed_only=False, min_courses=2, test_strategy="latest")
+    assert info["train_test_pair_overlap"] == 0
+    assert info["n_evaluated_learners"] == 110
+
+    pop = PopularityRecommender(item_col="subject").fit(tr)
+    u_cf = UserUserCFRecommender(item_col="subject").fit(tr)
+    i_cf = ItemItemCFRecommender(item_col="subject").fit(tr)
+
+    # Pick learners who actually completed at least one course in training
+    completed_learners = sorted(tr.loc[tr["completed"] == 1, "student_id"].unique().tolist())
+    assert len(completed_learners) > 0
+
+    for uid in completed_learners[:15]:
+        completed_courses = set(tr.loc[(tr["student_id"] == uid) & (tr["completed"] == 1), "subject"])
+        for model in (pop, u_cf, i_cf):
+            recs = model.recommend(uid, k=5, exclude_seen=False, exclude_completed=True)
+            assert len(recs) == 5
+            rec_names = {r["content_item"] for r in recs}
+            assert len(rec_names) == 5, "Top-5 recommendations must be unique"
+            assert completed_courses.isdisjoint(rec_names), f"Completed course leaked for {uid}!"
+
+    # Cold-start fallback for Item-Based CF
+    cold_recs = i_cf.recommend("STU-COLD-99999", k=5, exclude_seen=True, exclude_completed=True)
+    assert len(cold_recs) == 5
+    assert all(r["source"] == "popularity_fallback" for r in cold_recs)
+
+
+def test_saved_course_evaluation_outputs_exist() -> None:
+    reports_dir = PROJECT_ROOT / "reports"
+    for fname in [
+        "interaction_matrix_analysis.json",
+        "course_popularity_and_completion.csv",
+        "learner_course_matrix_sample.csv",
+        "hit_rate_at_5_results.csv",
+        "ndcg_at_5_results.csv",
+        "course_recommendation_comparison.csv",
+        "course_recommendation_evaluation.json",
+    ]:
+        assert (reports_dir / fname).exists(), f"Missing expected report output: {fname}"

@@ -1,0 +1,306 @@
+{
+  "matrix_analysis": {
+    "course_all_interactions": {
+      "granularity": "course_all_interactions",
+      "course_identifier_field": "subject",
+      "n_learners": 459,
+      "n_courses": 10,
+      "possible_interactions": 4590,
+      "observed_interactions": 588,
+      "empty_cells": 4002,
+      "sparsity_ratio": 0.871895,
+      "sparsity_pct": 87.19,
+      "density_pct": 12.81,
+      "avg_courses_per_learner": 1.281,
+      "max_courses_per_learner": 4,
+      "avg_learners_per_course": 58.8,
+      "eligible_learners_ge2_courses": 110,
+      "single_course_learners": 349,
+      "cf_learners_with_ge1_shared_course": 459,
+      "cf_learners_with_ge2_shared_courses": 106,
+      "course_distribution": {
+        "Data Science": 68,
+        "Mathematics": 67,
+        "Chemistry": 66,
+        "English Grammar": 63,
+        "Python Programming": 61,
+        "Design Thinking": 59,
+        "Web Development": 56,
+        "Finance": 51,
+        "Physics": 50,
+        "Digital Marketing": 47
+      },
+      "learner_course_count_distribution": {
+        "1": 349,
+        "2": 92,
+        "3": 17,
+        "4": 1
+      }
+    },
+    "course_completed_only": {
+      "granularity": "course_completed_only",
+      "course_identifier_field": "subject",
+      "n_learners": 346,
+      "n_courses": 10,
+      "possible_interactions": 3460,
+      "observed_interactions": 405,
+      "empty_cells": 3055,
+      "sparsity_ratio": 0.882948,
+      "sparsity_pct": 88.29,
+      "density_pct": 11.71,
+      "avg_courses_per_learner": 1.171,
+      "max_courses_per_learner": 3,
+      "avg_learners_per_course": 40.5,
+      "eligible_learners_ge2_courses": 55,
+      "single_course_learners": 291,
+      "cf_learners_with_ge1_shared_course": 346,
+      "cf_learners_with_ge2_shared_courses": 44,
+      "course_distribution": {
+        "Data Science": 50,
+        "Design Thinking": 45,
+        "Chemistry": 44,
+        "Mathematics": 44,
+        "Web Development": 42,
+        "English Grammar": 41,
+        "Python Programming": 40,
+        "Finance": 38,
+        "Physics": 31,
+        "Digital Marketing": 30
+      },
+      "learner_course_count_distribution": {
+        "1": 291,
+        "2": 51,
+        "3": 4
+      }
+    },
+    "content_unit_60_items": {
+      "granularity": "content_unit_subject_x_type",
+      "n_learners": 459,
+      "n_items": 60,
+      "possible_interactions": 27540,
+      "observed_interactions": 599,
+      "sparsity_pct": 97.82,
+      "density_pct": 2.18
+    },
+    "cf_feasibility": {
+      "course_level_feasible": true,
+      "reason": "At the course (`subject`) level, 459/459 (100%) active learners share at least 1 course with another learner, and 106/459 (23.1%) share at least 2 courses. Both User-Based CF and Item-Based CF can be fitted on real interactions without fabrication, though sparsity (87.19%) and the small 10-course catalog limit personalization gains over popularity.",
+      "content_unit_note": "At the finer (subject | content_type) level (60 items), sparsity rises to 97.82% and User-Based CF must fall back to popularity for ~80.5% of recommendation slots."
+    },
+    "field_mapping_explanation": {
+      "learner_id": "student_id (present in both CSVs; all 459 engaged learners exist in aiml_student_performance.csv)",
+      "course_id": "No literal course_id column exists; the real course-level field is `subject` (10 courses). Do NOT invent synthetic course IDs.",
+      "content_unit_id": "Composite `subject | content_type` (10 \u00d7 6 = 60 real content units) for finer-grained recommendations.",
+      "completion_signal": "`completed` (0/1) in aiml_content_engagement.csv (411/600 = 68.5% completed); `lessons_completed`, `total_lessons`, `completion_pct` in aiml_student_performance.csv.",
+      "implicit_rating_and_engagement_signals": "`engagement_score` (0.10\u20131.00), `time_spent_mins`, `replayed`, `paused_count`, `liked`, `notes_taken`, `difficulty_rating`.",
+      "unused_for_cf_note": "`aiml_edtech_tests.json` contains 50 student at-risk classification test cases only (no course/item IDs)."
+    }
+  },
+  "all_interactions_cohort": {
+    "cohort_label": "All Course Interactions (subject)",
+    "split_info": {
+      "completed_only": false,
+      "test_strategy": "latest",
+      "random_state": 42,
+      "n_train_interactions": 478,
+      "n_test_interactions": 110,
+      "n_evaluated_learners": 110,
+      "n_single_course_learners_train_only": 349,
+      "train_test_pair_overlap": 0
+    },
+    "random_expected_hit_rate@5": 0.5664,
+    "random_expected_ndcg@5": 0.334,
+    "models": {
+      "popularity": {
+        "n_evaluated_users": 110,
+        "hit_rate@5": 0.5909,
+        "precision@5": 0.1182,
+        "recall@5": 0.5909,
+        "ndcg@5": 0.3307,
+        "hits_count": 65,
+        "catalog_coverage@5_pct": 70.0,
+        "unique_items_recommended": 7,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 0.0,
+        "fallback_share_pct": 0.0
+      },
+      "user_cf": {
+        "n_evaluated_users": 110,
+        "hit_rate@5": 0.5545,
+        "precision@5": 0.1109,
+        "recall@5": 0.5545,
+        "ndcg@5": 0.3303,
+        "hits_count": 61,
+        "catalog_coverage@5_pct": 100.0,
+        "unique_items_recommended": 10,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 63.27,
+        "fallback_share_pct": 36.73
+      },
+      "item_cf": {
+        "n_evaluated_users": 110,
+        "hit_rate@5": 0.5455,
+        "precision@5": 0.1091,
+        "recall@5": 0.5455,
+        "ndcg@5": 0.3316,
+        "hits_count": 60,
+        "catalog_coverage@5_pct": 100.0,
+        "unique_items_recommended": 10,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 63.27,
+        "fallback_share_pct": 36.73
+      }
+    },
+    "rows": [
+      {
+        "Cohort": "All Course Interactions (subject)",
+        "Model": "Popularity Baseline",
+        "Hit Rate@5": 0.5909,
+        "NDCG@5": 0.3307,
+        "Precision@5": 0.1182,
+        "Recall@5": 0.5909,
+        "Hits": "65/110",
+        "Coverage@5 (%)": 70.0,
+        "CF Share (%)": 0.0,
+        "Fallback (%)": 0.0,
+        "Random HR@5": 0.5664,
+        "Evaluated Learners": 110
+      },
+      {
+        "Cohort": "All Course Interactions (subject)",
+        "Model": "User-Based CF (Cosine)",
+        "Hit Rate@5": 0.5545,
+        "NDCG@5": 0.3303,
+        "Precision@5": 0.1109,
+        "Recall@5": 0.5545,
+        "Hits": "61/110",
+        "Coverage@5 (%)": 100.0,
+        "CF Share (%)": 63.27,
+        "Fallback (%)": 36.73,
+        "Random HR@5": 0.5664,
+        "Evaluated Learners": 110
+      },
+      {
+        "Cohort": "All Course Interactions (subject)",
+        "Model": "Item-Based CF (Cosine)",
+        "Hit Rate@5": 0.5455,
+        "NDCG@5": 0.3316,
+        "Precision@5": 0.1091,
+        "Recall@5": 0.5455,
+        "Hits": "60/110",
+        "Coverage@5 (%)": 100.0,
+        "CF Share (%)": 63.27,
+        "Fallback (%)": 36.73,
+        "Random HR@5": 0.5664,
+        "Evaluated Learners": 110
+      }
+    ]
+  },
+  "completed_only_cohort": {
+    "cohort_label": "Completed Courses Only (completed==1)",
+    "split_info": {
+      "completed_only": true,
+      "test_strategy": "latest",
+      "random_state": 42,
+      "n_train_interactions": 350,
+      "n_test_interactions": 55,
+      "n_evaluated_learners": 55,
+      "n_single_course_learners_train_only": 291,
+      "train_test_pair_overlap": 0
+    },
+    "random_expected_hit_rate@5": 0.5601,
+    "random_expected_ndcg@5": 0.3303,
+    "models": {
+      "popularity": {
+        "n_evaluated_users": 55,
+        "hit_rate@5": 0.6727,
+        "precision@5": 0.1345,
+        "recall@5": 0.6727,
+        "ndcg@5": 0.41,
+        "hits_count": 37,
+        "catalog_coverage@5_pct": 70.0,
+        "unique_items_recommended": 7,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 0.0,
+        "fallback_share_pct": 0.0
+      },
+      "user_cf": {
+        "n_evaluated_users": 55,
+        "hit_rate@5": 0.6182,
+        "precision@5": 0.1236,
+        "recall@5": 0.6182,
+        "ndcg@5": 0.3883,
+        "hits_count": 34,
+        "catalog_coverage@5_pct": 90.0,
+        "unique_items_recommended": 9,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 13.09,
+        "fallback_share_pct": 86.91
+      },
+      "item_cf": {
+        "n_evaluated_users": 55,
+        "hit_rate@5": 0.6182,
+        "precision@5": 0.1236,
+        "recall@5": 0.6182,
+        "ndcg@5": 0.3883,
+        "hits_count": 34,
+        "catalog_coverage@5_pct": 90.0,
+        "unique_items_recommended": 9,
+        "total_catalog_items": 10,
+        "cf_recommendation_share_pct": 13.09,
+        "fallback_share_pct": 86.91
+      }
+    },
+    "rows": [
+      {
+        "Cohort": "Completed Courses Only (completed==1)",
+        "Model": "Popularity Baseline",
+        "Hit Rate@5": 0.6727,
+        "NDCG@5": 0.41,
+        "Precision@5": 0.1345,
+        "Recall@5": 0.6727,
+        "Hits": "37/55",
+        "Coverage@5 (%)": 70.0,
+        "CF Share (%)": 0.0,
+        "Fallback (%)": 0.0,
+        "Random HR@5": 0.5601,
+        "Evaluated Learners": 55
+      },
+      {
+        "Cohort": "Completed Courses Only (completed==1)",
+        "Model": "User-Based CF (Cosine)",
+        "Hit Rate@5": 0.6182,
+        "NDCG@5": 0.3883,
+        "Precision@5": 0.1236,
+        "Recall@5": 0.6182,
+        "Hits": "34/55",
+        "Coverage@5 (%)": 90.0,
+        "CF Share (%)": 13.09,
+        "Fallback (%)": 86.91,
+        "Random HR@5": 0.5601,
+        "Evaluated Learners": 55
+      },
+      {
+        "Cohort": "Completed Courses Only (completed==1)",
+        "Model": "Item-Based CF (Cosine)",
+        "Hit Rate@5": 0.6182,
+        "NDCG@5": 0.3883,
+        "Precision@5": 0.1236,
+        "Recall@5": 0.6182,
+        "Hits": "34/55",
+        "Coverage@5 (%)": 90.0,
+        "CF Share (%)": 13.09,
+        "Fallback (%)": 86.91,
+        "Random HR@5": 0.5601,
+        "Evaluated Learners": 55
+      }
+    ]
+  },
+  "limitations": [
+    "No literal `course_id` column exists in the official CSVs; `subject` (10 real courses) is used without inventing fake IDs.",
+    "Small 10-course catalog inflates random Hit Rate@5 to ~0.56 (recommending 5 out of ~8.9 unseen courses), so Hit Rate@5 must always be interpreted relative to the random baseline.",
+    "High sparsity (87.19% at course level, 88.29% completed-only, 97.82% at 60 content-unit level) limits collaborative filtering signal.",
+    "Only 110 learners have >=2 distinct courses (and only 55 have >=2 completed courses), so each single hit shifts HR@5 by 0.91% (or 1.82% for completed-only).",
+    "Engagement events appear approximately uniformly distributed across subjects and engagement scores, limiting lift above random expectation."
+  ]
+}
