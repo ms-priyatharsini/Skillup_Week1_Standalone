@@ -1,0 +1,228 @@
+{
+  "best_model_name": "Random Forest",
+  "selection_metric": "F1-Score (tie-break: 5-fold CV F1, ROC-AUC)",
+  "train_samples": 800,
+  "test_samples": 200,
+  "test_positive_count": 30,
+  "test_negative_count": 170,
+  "target_positive_rate_pct": 15.0,
+  "feature_columns": [
+    "pre_test_score",
+    "post_test_score",
+    "score_improvement",
+    "lessons_completed",
+    "completion_pct",
+    "avg_time_per_lesson_mins",
+    "quiz_attempts",
+    "best_quiz_score",
+    "streak_days",
+    "platform_sessions",
+    "computed_completion_pct",
+    "score_ratio",
+    "study_time_total_mins",
+    "engagement_intensity",
+    "quiz_efficiency",
+    "grade",
+    "subject",
+    "device"
+  ],
+  "numeric_features": [
+    "pre_test_score",
+    "post_test_score",
+    "score_improvement",
+    "lessons_completed",
+    "completion_pct",
+    "avg_time_per_lesson_mins",
+    "quiz_attempts",
+    "best_quiz_score",
+    "streak_days",
+    "platform_sessions"
+  ],
+  "engineered_features": [
+    "computed_completion_pct",
+    "score_ratio",
+    "study_time_total_mins",
+    "engagement_intensity",
+    "quiz_efficiency"
+  ],
+  "categorical_features": [
+    "grade",
+    "subject",
+    "device"
+  ],
+  "numeric_medians": {
+    "pre_test_score": 50.0,
+    "post_test_score": 66.0,
+    "score_improvement": 16.0,
+    "lessons_completed": 20.5,
+    "completion_pct": 52.5,
+    "avg_time_per_lesson_mins": 26.65,
+    "quiz_attempts": 4.0,
+    "best_quiz_score": 70.0,
+    "streak_days": 15.0,
+    "platform_sessions": 41.0,
+    "total_lessons": 40.0
+  },
+  "categorical_modes": {
+    "grade": "Grade 8",
+    "subject": "Physics",
+    "device": "Mobile"
+  },
+  "best_model_confusion_matrix": [
+    [
+      161,
+      9
+    ],
+    [
+      0,
+      30
+    ]
+  ],
+  "best_model_metrics": {
+    "Model": "Random Forest",
+    "CV F1 (5-fold)": 0.8132,
+    "CV F1 Std": 0.0323,
+    "Accuracy": 0.955,
+    "Precision": 0.7692,
+    "Recall": 1.0,
+    "F1-Score": 0.8696,
+    "ROC-AUC": 0.9818
+  },
+  "model_comparison": [
+    {
+      "Model": "Random Forest",
+      "CV F1 (5-fold)": 0.8132,
+      "CV F1 Std": 0.0323,
+      "Accuracy": 0.955,
+      "Precision": 0.7692,
+      "Recall": 1.0,
+      "F1-Score": 0.8696,
+      "ROC-AUC": 0.9818
+    },
+    {
+      "Model": "Decision Tree",
+      "CV F1 (5-fold)": 0.7861,
+      "CV F1 Std": 0.0545,
+      "Accuracy": 0.955,
+      "Precision": 0.7838,
+      "Recall": 0.9667,
+      "F1-Score": 0.8657,
+      "ROC-AUC": 0.9611
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV F1 (5-fold)": 0.7481,
+      "CV F1 Std": 0.0369,
+      "Accuracy": 0.935,
+      "Precision": 0.7073,
+      "Recall": 0.9667,
+      "F1-Score": 0.8169,
+      "ROC-AUC": 0.9724
+    },
+    {
+      "Model": "Gradient Boosting",
+      "CV F1 (5-fold)": 0.7485,
+      "CV F1 Std": 0.0646,
+      "Accuracy": 0.935,
+      "Precision": 0.7576,
+      "Recall": 0.8333,
+      "F1-Score": 0.7937,
+      "ROC-AUC": 0.9824
+    },
+    {
+      "Model": "SVM (RBF)",
+      "CV F1 (5-fold)": 0.6093,
+      "CV F1 Std": 0.0777,
+      "Accuracy": 0.915,
+      "Precision": 0.8095,
+      "Recall": 0.5667,
+      "F1-Score": 0.6667,
+      "ROC-AUC": 0.969
+    }
+  ],
+  "feature_importance_top15": [
+    {
+      "feature": "post_test_score",
+      "importance": 0.48964
+    },
+    {
+      "feature": "pre_test_score",
+      "importance": 0.19195
+    },
+    {
+      "feature": "score_improvement",
+      "importance": 0.12026
+    },
+    {
+      "feature": "score_ratio",
+      "importance": 0.06408
+    },
+    {
+      "feature": "engagement_intensity",
+      "importance": 0.01267
+    },
+    {
+      "feature": "streak_days",
+      "importance": 0.01182
+    },
+    {
+      "feature": "best_quiz_score",
+      "importance": 0.01124
+    },
+    {
+      "feature": "quiz_efficiency",
+      "importance": 0.01092
+    },
+    {
+      "feature": "avg_time_per_lesson_mins",
+      "importance": 0.01045
+    },
+    {
+      "feature": "platform_sessions",
+      "importance": 0.01044
+    },
+    {
+      "feature": "study_time_total_mins",
+      "importance": 0.01041
+    },
+    {
+      "feature": "completion_pct",
+      "importance": 0.00999
+    },
+    {
+      "feature": "lessons_completed",
+      "importance": 0.00924
+    },
+    {
+      "feature": "computed_completion_pct",
+      "importance": 0.00807
+    },
+    {
+      "feature": "quiz_attempts",
+      "importance": 0.00514
+    }
+  ],
+  "companion_4feat_model_metrics": {
+    "model_name": "Random Forest (4 JSON Features Only)",
+    "features": [
+      "lessons_completed",
+      "avg_time_per_lesson_mins",
+      "quiz_attempts",
+      "streak_days"
+    ],
+    "accuracy": 0.675,
+    "precision": 0.193,
+    "recall": 0.3667,
+    "f1_score": 0.2529,
+    "confusion_matrix": [
+      [
+        124,
+        46
+      ],
+      [
+        19,
+        11
+      ]
+    ]
+  }
+}

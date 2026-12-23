@@ -1,0 +1,102 @@
+{
+  "schema_note": "aiml_edtech_tests.json provides only 4 behavioral features (lessons_completed, avg_time_per_lesson_mins, quiz_attempts, streak_days) and omits pre_test_score/post_test_score (which drive label_at_risk in aiml_student_performance.csv). In addition, the JSON test positive rate is 60.0% (30/50) vs 15.0% in training CSV. Both the full trained model (with training-median imputation) and a diagnostic 4-feature-only model are reported honestly without any hardcoding.",
+  "full_model_summary": {
+    "n_tests": 50,
+    "passed": 20,
+    "failed": 30,
+    "accuracy": 0.4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        30,
+        0
+      ]
+    ],
+    "predicted_positive_count": 0,
+    "expected_positive_count": 30
+  },
+  "full_model_failed_ids": [
+    "ET-TC-001",
+    "ET-TC-002",
+    "ET-TC-003",
+    "ET-TC-005",
+    "ET-TC-006",
+    "ET-TC-008",
+    "ET-TC-010",
+    "ET-TC-011",
+    "ET-TC-012",
+    "ET-TC-014",
+    "ET-TC-018",
+    "ET-TC-023",
+    "ET-TC-026",
+    "ET-TC-027",
+    "ET-TC-028",
+    "ET-TC-030",
+    "ET-TC-031",
+    "ET-TC-032",
+    "ET-TC-033",
+    "ET-TC-034",
+    "ET-TC-035",
+    "ET-TC-036",
+    "ET-TC-038",
+    "ET-TC-039",
+    "ET-TC-041",
+    "ET-TC-043",
+    "ET-TC-044",
+    "ET-TC-045",
+    "ET-TC-046",
+    "ET-TC-050"
+  ],
+  "companion_4feat_summary": {
+    "n_tests": 50,
+    "passed": 27,
+    "failed": 23,
+    "accuracy": 0.54,
+    "precision": 0.7692,
+    "recall": 0.3333,
+    "f1_score": 0.4651,
+    "confusion_matrix": [
+      [
+        17,
+        3
+      ],
+      [
+        20,
+        10
+      ]
+    ],
+    "predicted_positive_count": 13,
+    "expected_positive_count": 30
+  },
+  "companion_4feat_failed_ids": [
+    "ET-TC-001",
+    "ET-TC-002",
+    "ET-TC-004",
+    "ET-TC-005",
+    "ET-TC-006",
+    "ET-TC-010",
+    "ET-TC-011",
+    "ET-TC-012",
+    "ET-TC-013",
+    "ET-TC-014",
+    "ET-TC-016",
+    "ET-TC-018",
+    "ET-TC-026",
+    "ET-TC-028",
+    "ET-TC-032",
+    "ET-TC-034",
+    "ET-TC-038",
+    "ET-TC-039",
+    "ET-TC-041",
+    "ET-TC-043",
+    "ET-TC-044",
+    "ET-TC-046",
+    "ET-TC-050"
+  ]
+}

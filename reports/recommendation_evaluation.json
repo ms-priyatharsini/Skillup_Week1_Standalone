@@ -1,0 +1,119 @@
+{
+  "split_info": {
+    "total_aggregated_interactions": 599,
+    "total_unique_users": 459,
+    "total_unique_items": 60,
+    "min_interactions_for_eval": 2,
+    "test_strategy": "latest",
+    "random_state": 42,
+    "n_train_interactions": 482,
+    "n_test_interactions": 117,
+    "n_evaluated_users": 117,
+    "n_excluded_single_interaction_users": 342,
+    "train_test_pair_overlap": 0
+  },
+  "popularity_metrics": {
+    "n_evaluated_users": 117,
+    "hit_rate@5": 0.0769,
+    "precision@5": 0.0154,
+    "recall@5": 0.0769,
+    "ndcg@5": 0.0488,
+    "hits_count": 9,
+    "catalog_coverage@5_pct": 10.0,
+    "unique_items_recommended": 6,
+    "total_catalog_items": 60,
+    "cf_recommendation_share_pct": 0.0,
+    "fallback_share_pct": 0.0
+  },
+  "cf_metrics": {
+    "n_evaluated_users": 117,
+    "hit_rate@5": 0.0855,
+    "precision@5": 0.0171,
+    "recall@5": 0.0855,
+    "ndcg@5": 0.0456,
+    "hits_count": 10,
+    "catalog_coverage@5_pct": 51.67,
+    "unique_items_recommended": 31,
+    "total_catalog_items": 60,
+    "cf_recommendation_share_pct": 19.49,
+    "fallback_share_pct": 80.51
+  },
+  "comparison_table": [
+    {
+      "Model": "Popularity-Based Baseline",
+      "Hit Rate@5": 0.0769,
+      "Precision@5": 0.0154,
+      "Recall@5": 0.0769,
+      "NDCG@5": 0.0488,
+      "Hits": "9/117",
+      "Coverage@5 (%)": 10.0,
+      "Fallback (%)": 0.0,
+      "Evaluated Users": 117
+    },
+    {
+      "Model": "User-User Collaborative Filtering",
+      "Hit Rate@5": 0.0855,
+      "Precision@5": 0.0171,
+      "Recall@5": 0.0855,
+      "NDCG@5": 0.0456,
+      "Hits": "10/117",
+      "Coverage@5 (%)": 51.67,
+      "Fallback (%)": 80.51,
+      "Evaluated Users": 117
+    }
+  ],
+  "robustness_5seed": {
+    "n_seeds": 5,
+    "pop_hr_mean": 0.0804,
+    "pop_hr_std": 0.0293,
+    "cf_hr_mean": 0.0786,
+    "cf_hr_std": 0.0273,
+    "pop_ndcg_mean": 0.0487,
+    "cf_ndcg_mean": 0.0459,
+    "expected_random_hit_rate@5": 0.085,
+    "per_seed": [
+      {
+        "seed": 7,
+        "pop_hr": 0.0684,
+        "cf_hr": 0.0855,
+        "pop_ndcg": 0.0449,
+        "cf_ndcg": 0.0461
+      },
+      {
+        "seed": 21,
+        "pop_hr": 0.0855,
+        "cf_hr": 0.094,
+        "pop_ndcg": 0.0588,
+        "cf_ndcg": 0.0588
+      },
+      {
+        "seed": 42,
+        "pop_hr": 0.0684,
+        "cf_hr": 0.0598,
+        "pop_ndcg": 0.0341,
+        "cf_ndcg": 0.0335
+      },
+      {
+        "seed": 84,
+        "pop_hr": 0.0513,
+        "cf_hr": 0.0427,
+        "pop_ndcg": 0.0359,
+        "cf_ndcg": 0.0269
+      },
+      {
+        "seed": 123,
+        "pop_hr": 0.1282,
+        "cf_hr": 0.1111,
+        "pop_ndcg": 0.0698,
+        "cf_ndcg": 0.0642
+      }
+    ]
+  },
+  "limitations": [
+    "Extreme sparsity (~97.82% empty matrix cells): 342 of 459 active users have only 1 interaction and cannot be evaluated in a holdout split.",
+    "Small evaluation cohort: only 117 users have >=2 distinct content interactions, so a single hit shifts Hit Rate@5 by ~0.85 percentage points.",
+    "Constructed item IDs: raw aiml_content_engagement.csv lacks an explicit content_id column, so items are defined as (subject | content_type) = 60 catalog items.",
+    "Weak collaborative signal on synthetic uniform-like interactions: many users share at most 1 item with neighbors, making similarity ties sensitive and random baseline HR@5 ~ 8.47%.",
+    "Popularity baseline achieves low catalog coverage because it recommends the same top items to nearly all users, whereas CF increases personalization and item diversity."
+  ]
+}

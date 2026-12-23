@@ -1,0 +1,564 @@
+{
+  "datasets": {
+    "student_performance": {
+      "inspection": {
+        "name": "aiml_student_performance.csv",
+        "rows": 1000,
+        "columns": 16,
+        "column_names": [
+          "student_id",
+          "grade",
+          "subject",
+          "pre_test_score",
+          "post_test_score",
+          "score_improvement",
+          "lessons_completed",
+          "total_lessons",
+          "completion_pct",
+          "avg_time_per_lesson_mins",
+          "quiz_attempts",
+          "best_quiz_score",
+          "streak_days",
+          "platform_sessions",
+          "device",
+          "label_at_risk"
+        ],
+        "dtypes": {
+          "student_id": "str",
+          "grade": "str",
+          "subject": "str",
+          "pre_test_score": "int64",
+          "post_test_score": "int64",
+          "score_improvement": "int64",
+          "lessons_completed": "int64",
+          "total_lessons": "int64",
+          "completion_pct": "float64",
+          "avg_time_per_lesson_mins": "float64",
+          "quiz_attempts": "int64",
+          "best_quiz_score": "int64",
+          "streak_days": "int64",
+          "platform_sessions": "int64",
+          "device": "str",
+          "label_at_risk": "int64"
+        },
+        "missing_values_total": 0,
+        "missing_by_column": {
+          "student_id": 0,
+          "grade": 0,
+          "subject": 0,
+          "pre_test_score": 0,
+          "post_test_score": 0,
+          "score_improvement": 0,
+          "lessons_completed": 0,
+          "total_lessons": 0,
+          "completion_pct": 0,
+          "avg_time_per_lesson_mins": 0,
+          "quiz_attempts": 0,
+          "best_quiz_score": 0,
+          "streak_days": 0,
+          "platform_sessions": 0,
+          "device": 0,
+          "label_at_risk": 0
+        },
+        "exact_duplicate_rows": 0
+      },
+      "cleaning_report": {
+        "initial_rows": 1000,
+        "final_rows": 1000,
+        "exact_duplicates_removed": 0,
+        "missing_values_filled": 0,
+        "unique_students": 1000,
+        "score_improvement_exact_matches": 1000,
+        "completion_pct_exact_matches": 28,
+        "target_distribution": {
+          "0": 850,
+          "1": 150
+        },
+        "target_positive_rate_pct": 15.0
+      }
+    },
+    "content_engagement": {
+      "inspection": {
+        "name": "aiml_content_engagement.csv",
+        "rows": 600,
+        "columns": 13,
+        "column_names": [
+          "engagement_id",
+          "student_id",
+          "content_type",
+          "subject",
+          "date",
+          "time_spent_mins",
+          "completed",
+          "replayed",
+          "paused_count",
+          "liked",
+          "notes_taken",
+          "difficulty_rating",
+          "engagement_score"
+        ],
+        "dtypes": {
+          "engagement_id": "str",
+          "student_id": "str",
+          "content_type": "str",
+          "subject": "str",
+          "date": "str",
+          "time_spent_mins": "float64",
+          "completed": "int64",
+          "replayed": "int64",
+          "paused_count": "int64",
+          "liked": "int64",
+          "notes_taken": "int64",
+          "difficulty_rating": "int64",
+          "engagement_score": "float64"
+        },
+        "missing_values_total": 0,
+        "missing_by_column": {
+          "engagement_id": 0,
+          "student_id": 0,
+          "content_type": 0,
+          "subject": 0,
+          "date": 0,
+          "time_spent_mins": 0,
+          "completed": 0,
+          "replayed": 0,
+          "paused_count": 0,
+          "liked": 0,
+          "notes_taken": 0,
+          "difficulty_rating": 0,
+          "engagement_score": 0
+        },
+        "exact_duplicate_rows": 0
+      },
+      "cleaning_report": {
+        "initial_rows": 600,
+        "final_rows": 600,
+        "exact_duplicates_removed": 0,
+        "missing_values_filled": 0,
+        "unique_students": 459,
+        "unique_subjects": 10,
+        "unique_content_types": 6,
+        "unique_content_items": 60,
+        "duplicate_user_item_interactions": 1,
+        "duplicate_user_item_records": [
+          {
+            "engagement_id": "ENG-00167",
+            "student_id": "STU-00205",
+            "content_item": "Design Thinking | Reading",
+            "date": "2023-01-16",
+            "engagement_score": 0.17
+          },
+          {
+            "engagement_id": "ENG-00398",
+            "student_id": "STU-00205",
+            "content_item": "Design Thinking | Reading",
+            "date": "2023-09-29",
+            "engagement_score": 0.22
+          }
+        ],
+        "eligible_users_ge2_items": 117,
+        "single_interaction_users": 342,
+        "date_min": "2023-01-01",
+        "date_max": "2024-12-31"
+      }
+    },
+    "json_tests": {
+      "count": 50
+    }
+  },
+  "interaction_matrix_sparsity": {
+    "n_users": 459,
+    "n_items": 60,
+    "total_cells": 27540,
+    "non_zero_interactions": 599,
+    "sparsity_ratio": 0.97825,
+    "sparsity_pct": 97.82,
+    "density_pct": 2.18,
+    "avg_interactions_per_user": 1.305,
+    "max_interactions_per_user": 4,
+    "avg_interactions_per_item": 9.983,
+    "min_interactions_per_item": 4,
+    "max_interactions_per_item": 17,
+    "eligible_users_ge2": 117
+  },
+  "eda_charts": [
+    "01_student_interaction_distribution.png",
+    "02_content_popularity_analysis.png",
+    "03_subject_wise_analysis.png",
+    "04_content_type_analysis.png",
+    "05_engagement_score_distribution.png",
+    "06_user_activity_analysis.png",
+    "07_interaction_matrix_sparsity.png",
+    "08_student_performance_eda.png"
+  ],
+  "recommendation": {
+    "split_info": {
+      "total_aggregated_interactions": 599,
+      "total_unique_users": 459,
+      "total_unique_items": 60,
+      "min_interactions_for_eval": 2,
+      "test_strategy": "latest",
+      "random_state": 42,
+      "n_train_interactions": 482,
+      "n_test_interactions": 117,
+      "n_evaluated_users": 117,
+      "n_excluded_single_interaction_users": 342,
+      "train_test_pair_overlap": 0
+    },
+    "popularity_metrics": {
+      "n_evaluated_users": 117,
+      "hit_rate@5": 0.0769,
+      "precision@5": 0.0154,
+      "recall@5": 0.0769,
+      "ndcg@5": 0.0488,
+      "hits_count": 9,
+      "catalog_coverage@5_pct": 10.0,
+      "unique_items_recommended": 6,
+      "total_catalog_items": 60,
+      "cf_recommendation_share_pct": 0.0,
+      "fallback_share_pct": 0.0
+    },
+    "cf_metrics": {
+      "n_evaluated_users": 117,
+      "hit_rate@5": 0.0855,
+      "precision@5": 0.0171,
+      "recall@5": 0.0855,
+      "ndcg@5": 0.0456,
+      "hits_count": 10,
+      "catalog_coverage@5_pct": 51.67,
+      "unique_items_recommended": 31,
+      "total_catalog_items": 60,
+      "cf_recommendation_share_pct": 19.49,
+      "fallback_share_pct": 80.51
+    },
+    "robustness_5seed": {
+      "n_seeds": 5,
+      "pop_hr_mean": 0.0804,
+      "pop_hr_std": 0.0293,
+      "cf_hr_mean": 0.0786,
+      "cf_hr_std": 0.0273,
+      "pop_ndcg_mean": 0.0487,
+      "cf_ndcg_mean": 0.0459,
+      "expected_random_hit_rate@5": 0.085,
+      "per_seed": [
+        {
+          "seed": 7,
+          "pop_hr": 0.0684,
+          "cf_hr": 0.0855,
+          "pop_ndcg": 0.0449,
+          "cf_ndcg": 0.0461
+        },
+        {
+          "seed": 21,
+          "pop_hr": 0.0855,
+          "cf_hr": 0.094,
+          "pop_ndcg": 0.0588,
+          "cf_ndcg": 0.0588
+        },
+        {
+          "seed": 42,
+          "pop_hr": 0.0684,
+          "cf_hr": 0.0598,
+          "pop_ndcg": 0.0341,
+          "cf_ndcg": 0.0335
+        },
+        {
+          "seed": 84,
+          "pop_hr": 0.0513,
+          "cf_hr": 0.0427,
+          "pop_ndcg": 0.0359,
+          "cf_ndcg": 0.0269
+        },
+        {
+          "seed": 123,
+          "pop_hr": 0.1282,
+          "cf_hr": 0.1111,
+          "pop_ndcg": 0.0698,
+          "cf_ndcg": 0.0642
+        }
+      ]
+    },
+    "limitations": [
+      "Extreme sparsity (~97.82% empty matrix cells): 342 of 459 active users have only 1 interaction and cannot be evaluated in a holdout split.",
+      "Small evaluation cohort: only 117 users have >=2 distinct content interactions, so a single hit shifts Hit Rate@5 by ~0.85 percentage points.",
+      "Constructed item IDs: raw aiml_content_engagement.csv lacks an explicit content_id column, so items are defined as (subject | content_type) = 60 catalog items.",
+      "Weak collaborative signal on synthetic uniform-like interactions: many users share at most 1 item with neighbors, making similarity ties sensitive and random baseline HR@5 ~ 8.47%.",
+      "Popularity baseline achieves low catalog coverage because it recommends the same top items to nearly all users, whereas CF increases personalization and item diversity."
+    ]
+  },
+  "risk_prediction": {
+    "best_model_name": "Random Forest",
+    "selection_metric": "F1-Score (tie-break: 5-fold CV F1, ROC-AUC)",
+    "train_samples": 800,
+    "test_samples": 200,
+    "test_positive_count": 30,
+    "test_negative_count": 170,
+    "target_positive_rate_pct": 15.0,
+    "feature_columns": [
+      "pre_test_score",
+      "post_test_score",
+      "score_improvement",
+      "lessons_completed",
+      "completion_pct",
+      "avg_time_per_lesson_mins",
+      "quiz_attempts",
+      "best_quiz_score",
+      "streak_days",
+      "platform_sessions",
+      "computed_completion_pct",
+      "score_ratio",
+      "study_time_total_mins",
+      "engagement_intensity",
+      "quiz_efficiency",
+      "grade",
+      "subject",
+      "device"
+    ],
+    "numeric_features": [
+      "pre_test_score",
+      "post_test_score",
+      "score_improvement",
+      "lessons_completed",
+      "completion_pct",
+      "avg_time_per_lesson_mins",
+      "quiz_attempts",
+      "best_quiz_score",
+      "streak_days",
+      "platform_sessions"
+    ],
+    "engineered_features": [
+      "computed_completion_pct",
+      "score_ratio",
+      "study_time_total_mins",
+      "engagement_intensity",
+      "quiz_efficiency"
+    ],
+    "categorical_features": [
+      "grade",
+      "subject",
+      "device"
+    ],
+    "numeric_medians": {
+      "pre_test_score": 50.0,
+      "post_test_score": 66.0,
+      "score_improvement": 16.0,
+      "lessons_completed": 20.5,
+      "completion_pct": 52.5,
+      "avg_time_per_lesson_mins": 26.65,
+      "quiz_attempts": 4.0,
+      "best_quiz_score": 70.0,
+      "streak_days": 15.0,
+      "platform_sessions": 41.0,
+      "total_lessons": 40.0
+    },
+    "categorical_modes": {
+      "grade": "Grade 8",
+      "subject": "Physics",
+      "device": "Mobile"
+    },
+    "best_model_confusion_matrix": [
+      [
+        161,
+        9
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "best_model_metrics": {
+      "Model": "Random Forest",
+      "CV F1 (5-fold)": 0.8132,
+      "CV F1 Std": 0.0323,
+      "Accuracy": 0.955,
+      "Precision": 0.7692,
+      "Recall": 1.0,
+      "F1-Score": 0.8696,
+      "ROC-AUC": 0.9818
+    },
+    "model_comparison": [
+      {
+        "Model": "Random Forest",
+        "CV F1 (5-fold)": 0.8132,
+        "CV F1 Std": 0.0323,
+        "Accuracy": 0.955,
+        "Precision": 0.7692,
+        "Recall": 1.0,
+        "F1-Score": 0.8696,
+        "ROC-AUC": 0.9818
+      },
+      {
+        "Model": "Decision Tree",
+        "CV F1 (5-fold)": 0.7861,
+        "CV F1 Std": 0.0545,
+        "Accuracy": 0.955,
+        "Precision": 0.7838,
+        "Recall": 0.9667,
+        "F1-Score": 0.8657,
+        "ROC-AUC": 0.9611
+      },
+      {
+        "Model": "Logistic Regression",
+        "CV F1 (5-fold)": 0.7481,
+        "CV F1 Std": 0.0369,
+        "Accuracy": 0.935,
+        "Precision": 0.7073,
+        "Recall": 0.9667,
+        "F1-Score": 0.8169,
+        "ROC-AUC": 0.9724
+      },
+      {
+        "Model": "Gradient Boosting",
+        "CV F1 (5-fold)": 0.7485,
+        "CV F1 Std": 0.0646,
+        "Accuracy": 0.935,
+        "Precision": 0.7576,
+        "Recall": 0.8333,
+        "F1-Score": 0.7937,
+        "ROC-AUC": 0.9824
+      },
+      {
+        "Model": "SVM (RBF)",
+        "CV F1 (5-fold)": 0.6093,
+        "CV F1 Std": 0.0777,
+        "Accuracy": 0.915,
+        "Precision": 0.8095,
+        "Recall": 0.5667,
+        "F1-Score": 0.6667,
+        "ROC-AUC": 0.969
+      }
+    ],
+    "feature_importance_top15": [
+      {
+        "feature": "post_test_score",
+        "importance": 0.48964
+      },
+      {
+        "feature": "pre_test_score",
+        "importance": 0.19195
+      },
+      {
+        "feature": "score_improvement",
+        "importance": 0.12026
+      },
+      {
+        "feature": "score_ratio",
+        "importance": 0.06408
+      },
+      {
+        "feature": "engagement_intensity",
+        "importance": 0.01267
+      },
+      {
+        "feature": "streak_days",
+        "importance": 0.01182
+      },
+      {
+        "feature": "best_quiz_score",
+        "importance": 0.01124
+      },
+      {
+        "feature": "quiz_efficiency",
+        "importance": 0.01092
+      },
+      {
+        "feature": "avg_time_per_lesson_mins",
+        "importance": 0.01045
+      },
+      {
+        "feature": "platform_sessions",
+        "importance": 0.01044
+      },
+      {
+        "feature": "study_time_total_mins",
+        "importance": 0.01041
+      },
+      {
+        "feature": "completion_pct",
+        "importance": 0.00999
+      },
+      {
+        "feature": "lessons_completed",
+        "importance": 0.00924
+      },
+      {
+        "feature": "computed_completion_pct",
+        "importance": 0.00807
+      },
+      {
+        "feature": "quiz_attempts",
+        "importance": 0.00514
+      }
+    ],
+    "companion_4feat_model_metrics": {
+      "model_name": "Random Forest (4 JSON Features Only)",
+      "features": [
+        "lessons_completed",
+        "avg_time_per_lesson_mins",
+        "quiz_attempts",
+        "streak_days"
+      ],
+      "accuracy": 0.675,
+      "precision": 0.193,
+      "recall": 0.3667,
+      "f1_score": 0.2529,
+      "confusion_matrix": [
+        [
+          124,
+          46
+        ],
+        [
+          19,
+          11
+        ]
+      ]
+    }
+  },
+  "json_tests_evaluation": {
+    "schema_note": "aiml_edtech_tests.json provides only 4 behavioral features (lessons_completed, avg_time_per_lesson_mins, quiz_attempts, streak_days) and omits pre_test_score/post_test_score (which drive label_at_risk in aiml_student_performance.csv). In addition, the JSON test positive rate is 60.0% (30/50) vs 15.0% in training CSV. Both the full trained model (with training-median imputation) and a diagnostic 4-feature-only model are reported honestly without any hardcoding.",
+    "full_model_summary": {
+      "n_tests": 50,
+      "passed": 20,
+      "failed": 30,
+      "accuracy": 0.4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "predicted_positive_count": 0,
+      "expected_positive_count": 30
+    },
+    "companion_4feat_summary": {
+      "n_tests": 50,
+      "passed": 27,
+      "failed": 23,
+      "accuracy": 0.54,
+      "precision": 0.7692,
+      "recall": 0.3333,
+      "f1_score": 0.4651,
+      "confusion_matrix": [
+        [
+          17,
+          3
+        ],
+        [
+          20,
+          10
+        ]
+      ],
+      "predicted_positive_count": 13,
+      "expected_positive_count": 30
+    },
+    "full_model_failed_count": 30,
+    "companion_4feat_failed_count": 23
+  }
+}

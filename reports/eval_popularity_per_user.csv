@@ -1,0 +1,118 @@
+student_id,held_out_items,top_k_recommendations,hit_rate,precision,recall,ndcg,n_cf_recs,n_fallback_recs
+STU-00016,Digital Marketing | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00029,Digital Marketing | Quiz,"Mathematics | Assignment, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00050,Web Development | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00053,Data Science | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00063,Chemistry | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00064,Digital Marketing | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00067,Web Development | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00079,Design Thinking | Video,"Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00080,Python Programming | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00094,Finance | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00095,Design Thinking | Live Session,"Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00096,Data Science | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00108,Web Development | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00109,Design Thinking | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00120,Chemistry | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00122,Design Thinking | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00127,Data Science | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00132,English Grammar | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00134,Mathematics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00142,Chemistry | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00143,Mathematics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00154,English Grammar | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00165,English Grammar | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00175,Python Programming | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00185,Web Development | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00202,English Grammar | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00204,Web Development | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00205,Design Thinking | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00206,English Grammar | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00209,Finance | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00217,Digital Marketing | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00220,Physics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00233,Digital Marketing | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00246,Python Programming | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00249,Web Development | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00251,English Grammar | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.38685280723454163,0,0
+STU-00264,Chemistry | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.5,0,0
+STU-00265,Python Programming | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00273,Data Science | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00301,Python Programming | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00304,English Grammar | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.38685280723454163,0,0
+STU-00313,Web Development | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00314,English Grammar | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00316,Finance | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00325,Finance | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00338,Python Programming | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00343,Mathematics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00350,Python Programming | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00374,Physics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00387,Chemistry | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00388,English Grammar | Reading,"Mathematics | Assignment, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00400,Finance | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00409,Mathematics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00412,Chemistry | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.5,0,0
+STU-00424,Mathematics | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, English Grammar | Quiz, Data Science | Assignment",1.0,0.2,1.0,1.0,0,0
+STU-00426,Design Thinking | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00429,Physics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00438,Digital Marketing | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00456,Digital Marketing | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00457,Digital Marketing | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00468,Mathematics | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,1.0,0,0
+STU-00477,Data Science | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00484,Data Science | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00488,Data Science | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00516,Web Development | Practice Problem,"Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00528,Digital Marketing | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00542,Digital Marketing | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00546,Web Development | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00554,English Grammar | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00564,Python Programming | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00572,Python Programming | Reading,"Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00581,Chemistry | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00595,English Grammar | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00597,Finance | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00599,Mathematics | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.43067655807339306,0,0
+STU-00622,Digital Marketing | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00623,Python Programming | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00629,Python Programming | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00632,Web Development | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00634,Mathematics | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00638,Digital Marketing | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00646,Finance | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00650,Design Thinking | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00694,Chemistry | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00706,Finance | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00723,Mathematics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00728,Data Science | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00731,English Grammar | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00752,Python Programming | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00754,Physics | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00768,Web Development | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00770,English Grammar | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00772,Data Science | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00786,Web Development | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00787,Mathematics | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,1.0,0,0
+STU-00796,Mathematics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00819,Finance | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00835,Mathematics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00836,Data Science | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00849,Design Thinking | Video,"Mathematics | Assignment, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00862,Python Programming | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00874,Physics | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00883,Data Science | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00884,Python Programming | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00892,Web Development | Video,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00897,Web Development | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00902,English Grammar | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00903,Physics | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00906,Finance | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00920,Web Development | Assignment,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00924,Physics | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00926,Web Development | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00947,Data Science | Practice Problem,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, Data Science | Assignment",0.0,0.0,0.0,0.0,0,0
+STU-00948,Chemistry | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",1.0,0.2,1.0,0.5,0,0
+STU-00968,Data Science | Live Session,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00973,Design Thinking | Reading,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0
+STU-00992,Web Development | Quiz,"Mathematics | Assignment, Data Science | Quiz, Chemistry | Live Session, Mathematics | Quiz, English Grammar | Quiz",0.0,0.0,0.0,0.0,0,0

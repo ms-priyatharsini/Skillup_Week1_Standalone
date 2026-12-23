@@ -1,0 +1,3 @@
+Model,Hit Rate@5,Precision@5,Recall@5,NDCG@5,Hits,Coverage@5 (%),Fallback (%),Evaluated Users
+Popularity-Based Baseline,0.0769,0.0154,0.0769,0.0488,9/117,10.0,0.0,117
+User-User Collaborative Filtering,0.0855,0.0171,0.0855,0.0456,10/117,51.67,80.51,117
