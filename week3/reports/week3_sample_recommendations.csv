@@ -1,0 +1,21 @@
+student_id,history_count,rank,recommended_unit,hybrid_score,cf_score,cb_score,source
+STU-00154,4,1,Chemistry | Quiz,0.7231,0.9151,0.2752,hybrid
+STU-00154,4,2,Physics | Practice Problem,0.7007,1.0,0.0022,hybrid
+STU-00154,4,3,Data Science | Video,0.6177,0.7456,0.3195,hybrid
+STU-00154,4,4,Data Science | Reading,0.5652,0.602,0.4793,hybrid
+STU-00154,4,5,Web Development | Live Session,0.55,0.645,0.3283,hybrid
+STU-00892,3,1,Mathematics | Quiz,0.7529,0.8958,0.4196,hybrid
+STU-00892,3,2,Chemistry | Reading,0.7,1.0,0.0001,hybrid
+STU-00892,3,3,Design Thinking | Reading,0.6023,0.8603,0.0003,hybrid
+STU-00892,3,4,Web Development | Reading,0.4261,0.3815,0.5302,hybrid
+STU-00892,3,5,Physics | Live Session,0.4156,0.5937,0.0,hybrid
+STU-00787,3,1,Digital Marketing | Assignment,0.9876,1.0,0.9586,hybrid
+STU-00787,3,2,Python Programming | Quiz,0.48,0.6857,0.0,hybrid
+STU-00787,3,3,Mathematics | Quiz,0.3922,0.4437,0.272,hybrid
+STU-00787,3,4,Design Thinking | Quiz,0.3568,0.4614,0.1128,hybrid
+STU-00787,3,5,Chemistry | Assignment,0.3,0.0,1.0,hybrid
+STU-NEW-COLD-START,0,1,Mathematics | Assignment,1.0,0.0,0.0,popularity_fallback
+STU-NEW-COLD-START,0,2,Chemistry | Live Session,0.8824,0.0,0.0,popularity_fallback
+STU-NEW-COLD-START,0,3,Finance | Video,0.8824,0.0,0.0,popularity_fallback
+STU-NEW-COLD-START,0,4,Data Science | Reading,0.8824,0.0,0.0,popularity_fallback
+STU-NEW-COLD-START,0,5,Data Science | Quiz,0.8235,0.0,0.0,popularity_fallback

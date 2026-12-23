@@ -123,3 +123,18 @@ streamlit run app.py
 ```
 
 See [reports/project_report.md](reports/project_report.md) for the complete technical report.
+
+---
+
+## Week 3 Milestone — Hybrid Recommendation System
+
+A separate, non-destructive Week 3 implementation lives inside [week3/](week3/) using **only** the real `2023–2024` datasets (no fabricated 400-course catalogue or synthetic metadata).
+
+- **Modules:** `week3/collaborative_filtering.py` (`PopularityBaseline`, `ItemItemCF`, `UserUserCF`), `week3/content_based.py` (`subject`, `content_type`, `difficulty_rating`, optional `grade`), `week3/hybrid_recommendation.py` (configurable weighted blend + fallback + `recommend_top5()`), `week3/evaluation.py`.
+- **Tests:** `tests/test_week3.py` — **18/18 total tests passing** (10 Week 1 + 8 Week 3).
+- **Documentation & Report:** [week3/README.md](week3/README.md) and [week3/reports/week3_evaluation_report.md](week3/reports/week3_evaluation_report.md).
+
+```bash
+python -m week3.run_week3
+pytest tests -v
+```

@@ -1,0 +1,277 @@
+{
+  "data_scope": {
+    "source_file": "data/aiml_content_engagement.csv",
+    "date_range": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "total_raw_events": 600,
+    "total_unique_interactions": 599,
+    "unique_learners": 459,
+    "learning_categories_subjects": 10,
+    "content_types": 6,
+    "content_units_count": 60,
+    "sparsity_pct": 97.82,
+    "fabricated_400_course_catalogue_used": false
+  },
+  "per_user_split_info": {
+    "total_interactions": 599,
+    "total_learners": 459,
+    "total_units": 60,
+    "n_train": 482,
+    "n_test": 117,
+    "n_evaluated_learners": 117,
+    "n_single_item_learners_train_only": 342,
+    "n_learners_ge3_units": 22,
+    "train_test_pair_overlap": 0
+  },
+  "global_chrono_split_info": {
+    "n_total": 599,
+    "n_train": 419,
+    "n_val": 90,
+    "n_test": 90,
+    "train_date_range": [
+      "2023-01-01",
+      "2024-05-23"
+    ],
+    "val_date_range": [
+      "2024-05-24",
+      "2024-09-11"
+    ],
+    "test_date_range": [
+      "2024-09-11",
+      "2024-12-31"
+    ],
+    "val_total_learners": 84,
+    "val_warm_learners": 22,
+    "val_cold_learners": 62,
+    "test_total_learners": 83,
+    "test_warm_learners": 17,
+    "test_cold_learners": 66
+  },
+  "val_warm_learners": 22,
+  "test_warm_learners_after_train_val": 21,
+  "best_validation_weights": {
+    "cf_weight": 0.2,
+    "cb_weight": 0.8
+  },
+  "expected_random_hr@5_per_user": 0.085,
+  "per_user_3way_feasibility_audit": {
+    "learners_with_ge3_distinct_units": 22,
+    "pct_of_active_learners": 4.79,
+    "single_hit_hr_swing_pct": 4.55,
+    "assessment": "Only 22 of 459 active learners (4.8%) have >=3 distinct `subject | content_type` units. A three-way personalized per-user Train/Val/Test split would shift Hit Rate@5 by +/-4.55 percentage points per single hit and is therefore statistically underpowered. We report it honestly as a limitation rather than claiming reliability."
+  },
+  "primary_results": [
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "Popularity Baseline",
+      "Evaluated Learners": 117,
+      "Hits": "9/117",
+      "Hit Rate@5": 0.0769,
+      "NDCG@5": 0.0488,
+      "Precision@5": 0.0154,
+      "Recall@5": 0.0769,
+      "Coverage@5 (%)": 10.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.085
+    },
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "Item-Item CF (Cosine)",
+      "Evaluated Learners": 117,
+      "Hits": "10/117",
+      "Hit Rate@5": 0.0855,
+      "NDCG@5": 0.0467,
+      "Precision@5": 0.0171,
+      "Recall@5": 0.0855,
+      "Coverage@5 (%)": 51.67,
+      "Fallback (%)": 80.0,
+      "Random HR@5": 0.085
+    },
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "User-User CF (Cosine)",
+      "Evaluated Learners": 117,
+      "Hits": "10/117",
+      "Hit Rate@5": 0.0855,
+      "NDCG@5": 0.0478,
+      "Precision@5": 0.0171,
+      "Recall@5": 0.0855,
+      "Coverage@5 (%)": 51.67,
+      "Fallback (%)": 80.0,
+      "Random HR@5": 0.085
+    },
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "Content-Based (subj+type+diff)",
+      "Evaluated Learners": 117,
+      "Hits": "10/117",
+      "Hit Rate@5": 0.0855,
+      "NDCG@5": 0.0526,
+      "Precision@5": 0.0171,
+      "Recall@5": 0.0855,
+      "Coverage@5 (%)": 100.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.085
+    },
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "Content-Based (+grade profile)",
+      "Evaluated Learners": 117,
+      "Hits": "10/117",
+      "Hit Rate@5": 0.0855,
+      "NDCG@5": 0.0526,
+      "Precision@5": 0.0171,
+      "Recall@5": 0.0855,
+      "Coverage@5 (%)": 100.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.085
+    },
+    {
+      "Protocol": "Per-User Chronological (n=117)",
+      "Model": "Hybrid (70% CF / 30% CB)",
+      "Evaluated Learners": 117,
+      "Hits": "7/117",
+      "Hit Rate@5": 0.0598,
+      "NDCG@5": 0.0339,
+      "Precision@5": 0.012,
+      "Recall@5": 0.0598,
+      "Coverage@5 (%)": 100.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.085
+    }
+  ],
+  "global_chrono_results": [
+    {
+      "Protocol": "Global Chrono Test - All (n=83)",
+      "Model": "Popularity Baseline",
+      "Evaluated Learners": 83,
+      "Hits": "8/83",
+      "Hit Rate@5": 0.0964,
+      "NDCG@5": 0.0536,
+      "Precision@5": 0.0193,
+      "Recall@5": 0.0964,
+      "Coverage@5 (%)": 10.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.0847
+    },
+    {
+      "Protocol": "Global Chrono Test - Warm (n=21)",
+      "Model": "Popularity Baseline",
+      "Evaluated Learners": 21,
+      "Hits": "0/21",
+      "Hit Rate@5": 0.0,
+      "NDCG@5": 0.0,
+      "Precision@5": 0.0,
+      "Recall@5": 0.0,
+      "Coverage@5 (%)": 10.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.0855
+    },
+    {
+      "Protocol": "Global Chrono Test - All (n=83)",
+      "Model": "Item-Item CF (Cosine)",
+      "Evaluated Learners": 83,
+      "Hits": "11/83",
+      "Hit Rate@5": 0.1325,
+      "NDCG@5": 0.074,
+      "Precision@5": 0.0265,
+      "Recall@5": 0.1265,
+      "Coverage@5 (%)": 61.67,
+      "Fallback (%)": 80.48,
+      "Random HR@5": 0.0847
+    },
+    {
+      "Protocol": "Global Chrono Test - Warm (n=21)",
+      "Model": "Item-Item CF (Cosine)",
+      "Evaluated Learners": 21,
+      "Hits": "3/21",
+      "Hit Rate@5": 0.1429,
+      "NDCG@5": 0.0806,
+      "Precision@5": 0.0286,
+      "Recall@5": 0.119,
+      "Coverage@5 (%)": 61.67,
+      "Fallback (%)": 22.86,
+      "Random HR@5": 0.0855
+    },
+    {
+      "Protocol": "Global Chrono Test - All (n=83)",
+      "Model": "Content-Based (subj+type+diff)",
+      "Evaluated Learners": 83,
+      "Hits": "10/83",
+      "Hit Rate@5": 0.1205,
+      "NDCG@5": 0.0659,
+      "Precision@5": 0.0241,
+      "Recall@5": 0.1205,
+      "Coverage@5 (%)": 86.67,
+      "Fallback (%)": 74.7,
+      "Random HR@5": 0.0847
+    },
+    {
+      "Protocol": "Global Chrono Test - Warm (n=21)",
+      "Model": "Content-Based (subj+type+diff)",
+      "Evaluated Learners": 21,
+      "Hits": "2/21",
+      "Hit Rate@5": 0.0952,
+      "NDCG@5": 0.0485,
+      "Precision@5": 0.019,
+      "Recall@5": 0.0952,
+      "Coverage@5 (%)": 85.0,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.0855
+    },
+    {
+      "Protocol": "Global Chrono Test - All (n=83)",
+      "Model": "Hybrid (70% CF / 30% CB)",
+      "Evaluated Learners": 83,
+      "Hits": "9/83",
+      "Hit Rate@5": 0.1084,
+      "NDCG@5": 0.0656,
+      "Precision@5": 0.0217,
+      "Recall@5": 0.1084,
+      "Coverage@5 (%)": 80.0,
+      "Fallback (%)": 74.7,
+      "Random HR@5": 0.0847
+    },
+    {
+      "Protocol": "Global Chrono Test - Warm (n=21)",
+      "Model": "Hybrid (70% CF / 30% CB)",
+      "Evaluated Learners": 21,
+      "Hits": "1/21",
+      "Hit Rate@5": 0.0476,
+      "NDCG@5": 0.0476,
+      "Precision@5": 0.0095,
+      "Recall@5": 0.0476,
+      "Coverage@5 (%)": 78.33,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.0855
+    },
+    {
+      "Protocol": "Global Chrono Test - All (n=83)",
+      "Model": "Hybrid (Val-Tuned 20/80)",
+      "Evaluated Learners": 83,
+      "Hits": "10/83",
+      "Hit Rate@5": 0.1205,
+      "NDCG@5": 0.0659,
+      "Precision@5": 0.0241,
+      "Recall@5": 0.1205,
+      "Coverage@5 (%)": 88.33,
+      "Fallback (%)": 74.7,
+      "Random HR@5": 0.0847
+    },
+    {
+      "Protocol": "Global Chrono Test - Warm (n=21)",
+      "Model": "Hybrid (Val-Tuned 20/80)",
+      "Evaluated Learners": 21,
+      "Hits": "2/21",
+      "Hit Rate@5": 0.0952,
+      "NDCG@5": 0.0485,
+      "Precision@5": 0.019,
+      "Recall@5": 0.0952,
+      "Coverage@5 (%)": 86.67,
+      "Fallback (%)": 0.0,
+      "Random HR@5": 0.0855
+    }
+  ]
+}
